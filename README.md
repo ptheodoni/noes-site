@@ -16,8 +16,10 @@ ereuna/index.html          Ερευνητική Καθοδήγηση
 symvouleftiki/index.html   Συμβουλευτική
 dimiourgies/               Δημιουργίες (FemMe Radio, Logoplex)
 dimiourgies/logoplex/      Logoplex: οι γλώσσες
+ereuna/theodoni-lab/ellinides/  Ελληνίδες Διανοούμενες (χάρτης· αγγλικά: en/research/theodoni-lab/greek-women-intellectuals/)
 en/…                       οι ίδιες σελίδες στα αγγλικά
 assets/style.css           χρώματα, γραμματοσειρές, εμφάνιση (για ΟΛΕΣ τις σελίδες)
+assets/vendor/             βιβλιοθήκη d3 για τον χάρτη (μην την αλλάζεις)
 assets/site.js             μενού, υποσέλιδο, παλιοί σύνδεσμοι WordPress
 images/                    εικόνες (δες images/README.txt)
 _protypo/index.html        κενό πρότυπο για νέα σελίδα
