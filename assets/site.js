@@ -33,6 +33,7 @@
         { id: "dimiourgies", label: "Όλες οι δημιουργίες", href: "dimiourgies/" },
         { id: "femme", label: "FemMe Radio ↗", href: "https://www.femme-radio.gr" },
         { id: "logoplex", label: "Logoplex", href: "dimiourgies/logoplex/" },
+        { id: "ellinides", label: "Ελληνίδες διανοούμενες", href: "ereuna/theodoni-lab/ellinides/" },
         { id: "call-idea", label: "Έχεις μια ιδέα;", href: "dimiourgies/#idea", cls: "call" }
       ] },
       { id: "sxetika", label: "Σχετικά", href: "sxetika/", sub: [
@@ -63,6 +64,7 @@
         { id: "creations", label: "All creations", href: "en/creations/" },
         { id: "femme", label: "FemMe Radio ↗", href: "https://www.femme-radio.gr" },
         { id: "logoplex", label: "Logoplex", href: "en/creations/logoplex/" },
+        { id: "greek-women", label: "Greek women intellectuals", href: "en/research/theodoni-lab/greek-women-intellectuals/" },
         { id: "call-idea", label: "Have an idea?", href: "en/creations/#idea", cls: "call" }
       ] },
       { id: "about", label: "About", href: "en/about/", sub: [
