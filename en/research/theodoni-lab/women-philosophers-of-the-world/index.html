@@ -293,6 +293,63 @@ addEventListener('resize',resize);resize();
 (function(){const ol=document.getElementById('pnav');ol.insertAdjacentHTML('afterbegin','<li><a href="../../../../ereuna/theodoni-lab/gynaikes-filosofoi/" class="backa" lang="el" hreflang="el">Ελληνικά</a></li>');ol.insertAdjacentHTML('afterbegin','<li><a href="../" class="backa">← Theodoni Lab</a></li>');})();
 document.fonts&&document.fonts.ready.then(draw);
 
+/* ===== Αναζήτηση: γράφεις ένα όνομα και πας κατευθείαν στην κάρτα της ===== */
+{
+const GRs=(document.documentElement.lang||'').startsWith('el')||document.querySelector('main.story[lang=el]')!==null;
+const S=GRs?{tab:'Αναζήτηση',ph:'Γράψε ένα όνομα…',none:'Δεν είναι (ακόμη) στον χάρτη.',miss:'Λείπει κάποια; Γράψε μας στο <a href="mailto:info@noes.gr">info@noes.gr</a>.',close:'Κλείσιμο',more:'ακόμη'}
+            :{tab:'Search',ph:'Type a name…',none:'Not on the map (yet).',miss:'Is someone missing? Write to us at <a href="mailto:info@noes.gr">info@noes.gr</a>.',close:'Close',more:'more'};
+// Κανονικοποίηση: χωρίς τόνους/διακριτικά, πεζά, τελικό σίγμα = σίγμα
+const norm=x=>(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ').replace(/[^\p{L}\p{N} ]+/gu,' ').replace(/\s+/g,' ').trim();
+const li=document.createElement('li');li.className='srchli';li.innerHTML=`<a href="#" data-srch="1">⌕ ${S.tab}</a>`;document.getElementById('pnav').appendChild(li);
+const box=document.createElement('div');box.className='srch';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label',S.tab);
+box.innerHTML=`<div class="srchbar"><input type="text" placeholder="${S.ph}" aria-label="${S.ph}" autocomplete="off"><button type="button" aria-label="${S.close}" title="${S.close}">×</button></div><div class="srchres" aria-live="polite"></div>`;
+document.body.appendChild(box);
+const st=document.createElement('style');st.textContent=`
+.srch{position:fixed;z-index:7;top:4.4rem;left:max(16px,env(safe-area-inset-left,0px));width:min(30rem,calc(100vw - 32px));max-height:calc(100vh - 6rem);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--ochre);box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.srchbar{display:flex;border-bottom:1px solid var(--rule)}
+.srch input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:400 18px var(--body,serif);padding:.75rem .9rem;outline:none}
+.srch input::placeholder{color:var(--muted)}
+.srchbar button{background:none;border:0;color:var(--muted);font-size:24px;padding:0 .9rem;cursor:pointer}
+.srchres{overflow:auto}
+.srchres button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);color:var(--ink);font:400 16px/1.35 var(--body,serif);padding:.55rem .9rem;cursor:pointer}
+.srchres button:hover,.srchres button:focus-visible,.srchres button.on{background:rgba(217,164,65,.16);outline:none}
+.srchres small{display:block;color:var(--muted);font:500 12.5px var(--ui,system-ui);margin-top:.15rem}
+.srchres p{margin:0;padding:.75rem .9rem;color:var(--muted);font:400 15px var(--body,serif)}
+.srchres p a{color:var(--ochre)}`;
+document.head.appendChild(st);
+const inp=box.querySelector('input'),res=box.querySelector('.srchres');
+const perName=Object.fromEntries(PER.map(p=>[p[0],p[1]]));
+let idx=null;
+function build(){idx=[...document.querySelectorAll('.step.person')].map(s=>{const pic=s.querySelector('.pic');
+  return {s,name:s.dataset.name,key:norm(s.dataset.name+' '+(pic?pic.textContent:'')),date:(s.querySelector('.date')||{}).textContent||'',per:perName[s.dataset.page]||''}})}
+function go(s){close();const pg=(location.hash||'').slice(1);
+  if(pg==='oles'&&typeof pickWoman==='function'){pickWoman(s.id,true);return}
+  const scroll=()=>{s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});activate(s)};
+  if(s.dataset.page===pg)scroll();else{const jump=()=>{s.scrollIntoView({behavior:'auto',block:'start'});activate(s)};addEventListener('hashchange',()=>{setTimeout(jump,60);setTimeout(jump,400)},{once:true});location.hash=s.dataset.page}}
+let hits=[];
+function render(){const q=norm(inp.value);res.innerHTML='';hits=[];if(!q)return;if(!idx)build();
+  const words=q.split(' ');
+  hits=idx.filter(x=>words.every(w=>x.key.includes(w)));
+  // πρώτα όσες το όνομά τους αρχίζει με αυτό που γράφτηκε
+  hits.sort((a,b)=>(norm(b.name).startsWith(q)-norm(a.name).startsWith(q)));
+  if(!hits.length){res.innerHTML=`<p>${S.none}<br>${S.miss}</p>`;return}
+  res.innerHTML=hits.slice(0,40).map((x,i)=>`<button type="button" data-i="${i}"${i===0?' class="on"':''}>${x.name}<small>${x.date}${x.per?' · '+x.per:''}</small></button>`).join('')+(hits.length>40?`<p>+${hits.length-40} ${S.more}</p>`:'')}
+function open(){box.hidden=false;inp.value='';res.innerHTML='';inp.focus()}
+function close(){box.hidden=true}
+li.addEventListener('click',e=>{e.preventDefault();box.hidden?open():close()});
+box.querySelector('.srchbar button').addEventListener('click',close);
+inp.addEventListener('input',render);
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&hits.length){e.preventDefault();go(hits[0].s)}
+  else if(e.key==='ArrowDown'){const b=res.querySelector('button');if(b){e.preventDefault();b.focus()}}});
+res.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(hits[+b.dataset.i].s)});
+res.addEventListener('keydown',e=>{const b=e.target.closest('button');if(!b)return;
+  if(e.key==='ArrowDown'&&b.nextElementSibling){e.preventDefault();b.nextElementSibling.focus()}
+  if(e.key==='ArrowUp'){e.preventDefault();(b.previousElementSibling||inp).focus()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close();
+  if(e.key==='/'&&box.hidden&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){e.preventDefault();open()}});
+document.addEventListener('pointerdown',e=>{if(!box.hidden&&!e.target.closest('.srch,.srchli'))close()});
+}
+
 /* ===== Ζουμ στον χάρτη (pinch στο touchpad, κουμπιά +/−, σύρσιμο) και κλικ στις κουκκίδες ===== */
 {
 const GR=(document.documentElement.lang||'').startsWith('el');
@@ -337,7 +394,7 @@ function goWoman(s){menu.hidden=true;const pg=(location.hash||'').slice(1);
   if(pg==='oles'&&typeof pickWoman==='function'){pickWoman(s.id,true);return}
   const scroll=()=>{s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});activate(s)};
   if(s.dataset.page===pg||(!pg&&s.dataset.page==='home'))scroll();
-  else{addEventListener('hashchange',()=>setTimeout(scroll,60),{once:true});location.hash=s.dataset.page}}
+  else{const jump=()=>{s.scrollIntoView({behavior:'auto',block:'start'});activate(s)};addEventListener('hashchange',()=>{setTimeout(jump,60);setTimeout(jump,400)},{once:true});location.hash=s.dataset.page}}
 function openMenu(k,x,y){const ws=women(k);if(!ws.length)return;if(ws.length===1){goWoman(ws[0]);return}
   menu.innerHTML=`<p>${PL[k][2]} · ${ws.length} ${T.many}</p>`+ws.map(s=>`<button type="button" data-id="${s.id}">${s.dataset.name} <span>· ${(s.querySelector('.date')||{}).textContent||''}</span></button>`).join('');
   menu.hidden=false;const r=menu.getBoundingClientRect();menu.style.left=Math.min(x+12,innerWidth-r.width-8)+'px';menu.style.top=Math.min(y+12,innerHeight-r.height-8)+'px';
