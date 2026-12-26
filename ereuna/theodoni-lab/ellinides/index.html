@@ -409,6 +409,71 @@ addEventListener('resize',resize);resize();
 (function(){const ol=document.getElementById('pnav');ol.insertAdjacentHTML('afterbegin',"<li><a href=\"../../../en/research/theodoni-lab/greek-women-intellectuals/\" class=\"backa\" lang=\"en\" hreflang=\"en\">English</a></li>");ol.insertAdjacentHTML('afterbegin',"<li><a href=\"../\" class=\"backa\">\u2190 Theodoni Lab</a></li>");})();
 document.fonts&&document.fonts.ready.then(draw);
 
+/* ===== Ζουμ στον χάρτη (pinch στο touchpad, κουμπιά +/−, σύρσιμο) και κλικ στις κουκκίδες ===== */
+{
+const GR=(document.documentElement.lang||'').startsWith('el');
+const T=GR?{zin:'Μεγέθυνση',zout:'Σμίκρυνση',reset:'Επαναφορά',one:'γυναίκα',many:'γυναίκες',hint:'Pinch στο touchpad για ζουμ · σύρε για μετακίνηση · κλικ σε κουκκίδα'}
+          :{zin:'Zoom in',zout:'Zoom out',reset:'Reset view',one:'woman',many:'women',hint:'Pinch on the touchpad to zoom · drag to move · click a dot'};
+const ui=document.createElement('div');ui.className='mapui';
+ui.innerHTML=`<button type="button" data-z="in" title="${T.zin}" aria-label="${T.zin}">+</button><button type="button" data-z="out" title="${T.zout}" aria-label="${T.zout}">−</button><button type="button" data-z="reset" title="${T.reset}" aria-label="${T.reset}">⟲</button>`;
+ui.title=T.hint;document.body.appendChild(ui);
+const tip=document.createElement('div');tip.className='maptip';tip.hidden=true;document.body.appendChild(tip);
+const menu=document.createElement('div');menu.className='dotmenu';menu.hidden=true;document.body.appendChild(menu);
+const st=document.createElement('style');st.textContent=`
+.mapui{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:4.4rem;z-index:3;display:flex;flex-direction:column;gap:4px}
+.mapui button{width:34px;height:34px;font:600 18px/1 var(--ui,system-ui);color:var(--ink);background:var(--card);border:1px solid var(--rule);cursor:pointer}
+.mapui button:hover{border-color:var(--ochre)}
+.maptip{position:fixed;z-index:5;pointer-events:none;font:500 13px var(--ui,system-ui);color:var(--ink);background:var(--card);border:1px solid var(--rule);padding:.3rem .55rem;white-space:nowrap}
+.dotmenu{position:fixed;z-index:6;max-width:20rem;max-height:50vh;overflow:auto;background:var(--card);border:1px solid var(--ochre);padding:.4rem;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.dotmenu p{margin:.2rem .4rem .4rem;font:600 13px var(--ui,system-ui);color:var(--muted)}
+.dotmenu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:400 15px/1.3 var(--body,serif);padding:.35rem .45rem;cursor:pointer}
+.dotmenu button:hover,.dotmenu button:focus-visible{background:rgba(217,164,65,.18);outline:none}
+.dotmenu button span{color:var(--muted);font-size:.85em}`;
+document.head.appendChild(st);
+// Πού «ανήκει» το κλικ: στον χάρτη, όχι στις κάρτες, στο μενού ή σε κουμπιά
+const onMap=t=>t&&t.closest&&!t.closest('.card,.pnav,.place,.mapui,.dotmenu,h1,.lede,.legend,.olist,#oview,a,button,input');
+const clampLat=c=>[c[0],Math.max(-80,Math.min(80,c[1]))];
+function zoomAt(x,y,f){if(tw)tw.stop();setProj(cur);const a=proj.invert([x,y]);
+  cur={c:cur.c.slice(),k:Math.max(.5,Math.min(60,cur.k*f))};setProj(cur);const b=proj.invert([x,y]);
+  if(a&&b)cur.c=clampLat([cur.c[0]+a[0]-b[0],cur.c[1]+a[1]-b[1]]);draw()}
+function panBy(x0,y0,x1,y1){setProj(cur);const a=proj.invert([x0,y0]),b=proj.invert([x1,y1]);
+  if(a&&b){cur={c:clampLat([cur.c[0]+a[0]-b[0],cur.c[1]+a[1]-b[1]]),k:cur.k};draw()}}
+// Pinch στο touchpad: Chrome/Firefox/Edge στέλνουν wheel με ctrlKey
+addEventListener('wheel',e=>{if(!e.ctrlKey||!onMap(e.target))return;e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.01))},{passive:false});
+// Safari: gesture events
+let gs=1;addEventListener('gesturestart',e=>{if(!onMap(e.target))return;e.preventDefault();gs=1},{passive:false});
+addEventListener('gesturechange',e=>{if(!onMap(e.target))return;e.preventDefault();zoomAt(e.clientX||innerWidth/2,e.clientY||innerHeight/2,e.scale/gs);gs=e.scale},{passive:false});
+ui.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const cx=W0*(W0>900?0.7:0.5),cy=H0*(W0>900?0.5:0.3);
+  if(b.dataset.z==='in')zoomAt(cx,cy,1.6);else if(b.dataset.z==='out')zoomAt(cx,cy,1/1.6);
+  else{const s=[...document.querySelectorAll('.step,[data-kind]')].find(x=>!x.hidden&&x.getBoundingClientRect().top<innerHeight*.6&&x.getBoundingClientRect().bottom>innerHeight*.4);if(s)activate(s);else{const V=VIEWS.world||VIEWS.med;cur={c:V.c.slice(),k:V.k};draw()}}});
+// Ποια κουκκίδα είναι κάτω από τον δείκτη
+function hit(x,y){setProj(cur);let best=null,bd=14*14;for(const [k,p] of Object.entries(PL)){const xy=proj([p[0],p[1]]);if(!xy)continue;const d=(xy[0]-x)**2+(xy[1]-y)**2;if(d<bd){bd=d;best=k}}return best}
+const women=k=>[...document.querySelectorAll('.step.person')].filter(s=>s.dataset.focus===k);
+function goWoman(s){menu.hidden=true;const pg=(location.hash||'').slice(1);
+  if(pg==='oles'&&typeof pickWoman==='function'){pickWoman(s.id,true);return}
+  const scroll=()=>{s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});activate(s)};
+  if(s.dataset.page===pg||(!pg&&s.dataset.page==='home'))scroll();
+  else{addEventListener('hashchange',()=>setTimeout(scroll,60),{once:true});location.hash=s.dataset.page}}
+function openMenu(k,x,y){const ws=women(k);if(!ws.length)return;if(ws.length===1){goWoman(ws[0]);return}
+  menu.innerHTML=`<p>${PL[k][2]} · ${ws.length} ${T.many}</p>`+ws.map(s=>`<button type="button" data-id="${s.id}">${s.dataset.name} <span>· ${(s.querySelector('.date')||{}).textContent||''}</span></button>`).join('');
+  menu.hidden=false;const r=menu.getBoundingClientRect();menu.style.left=Math.min(x+12,innerWidth-r.width-8)+'px';menu.style.top=Math.min(y+12,innerHeight-r.height-8)+'px';
+  const f=menu.querySelector('button');if(f)f.focus({preventScroll:true})}
+menu.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)goWoman(document.getElementById(b.dataset.id))});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu.hidden=true});
+// Σύρσιμο με το ποντίκι για μετακίνηση, κλικ για κουκκίδα
+let drag=null;
+addEventListener('pointerdown',e=>{if(!menu.hidden&&!e.target.closest('.dotmenu'))menu.hidden=true;if(!onMap(e.target)||e.button!==0)return;drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,moved:false,mouse:e.pointerType==='mouse'}});
+addEventListener('pointermove',e=>{
+  if(drag&&drag.mouse){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&dx*dx+dy*dy>25){drag.moved=true;if(tw)tw.stop()}
+    if(drag.moved){panBy(drag.lx,drag.ly,e.clientX,e.clientY);drag.lx=e.clientX;drag.ly=e.clientY;document.body.style.cursor='grabbing';tip.hidden=true;return}}
+  if(e.pointerType!=='mouse')return;
+  const k=onMap(e.target)?hit(e.clientX,e.clientY):null;
+  if(k){const n=women(k).length;document.body.style.cursor='pointer';tip.textContent=PL[k][2]+(n?` · ${n} ${n===1?T.one:T.many}`:'');tip.hidden=false;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px'}
+  else{document.body.style.cursor='';tip.hidden=true}});
+addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
+addEventListener('pointerup',e=>{const d=drag;drag=null;document.body.style.cursor='';tip.hidden=true;if(!d||d.moved)return;const k=hit(e.clientX,e.clientY);if(k)openMenu(k,e.clientX,e.clientY)});
+}
+
 
 </script>
 
