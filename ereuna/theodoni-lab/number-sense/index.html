@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+  =====================================================================
+  ΣΕΛΙΔΑ: Theodoni Lab — Νόες
+  Αρχείο: ereuna/theodoni-lab/index.html  (η διεύθυνση είναι noes.gr/ereuna/theodoni-lab/)
+
+  ΠΩΣ ΤΗΝ ΑΛΛΑΖΕΙΣ
+  - Άλλαξε μόνο το κείμενο ανάμεσα στο <main> και στο </main>.
+  - Η κεφαλίδα (λογότυπο, μενού) και το υποσέλιδο μπαίνουν αυτόματα
+    από το assets/site.js — δεν τα γράφεις εδώ.
+  - Χρώματα/γραμματοσειρές: assets/style.css (μπλοκ :root).
+  - <p>…</p> = παράγραφος, <h2>…</h2> = υπότιτλος,
+    <a href="…">…</a> = σύνδεσμος, <b>…</b> = έντονα.
+  =====================================================================
+-->
+<html lang="el" data-root="../../../" data-page="theodoni-lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Ο τίτλος στην καρτέλα του browser και στη Google -->
+  <title>Η αίσθηση του αριθμού στην ΤΝ — Theodoni Lab — Νόες</title>
+  <!-- Η περιγραφή που δείχνει η Google κάτω από τον τίτλο -->
+  <meta name="description" content="Ερευνητικό ερώτημα του Theodoni Lab: κάνουν τα μοντέλα τεχνητής νοημοσύνης ανθρώπινα λάθη στην αντίληψη του αριθμού;">
+  <!-- Η ίδια σελίδα στην άλλη γλώσσα (για το κουμπί English/Ελληνικά) -->
+  <meta name="alt-lang" content="en/research/theodoni-lab/number-sense/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Tinos:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../../assets/style.css?v=20261017i">
+  <link rel="icon" href="../../../images/favicon.png?v=20261017g">
+</head>
+<body>
+  <!-- Κεφαλίδα: τη γεμίζει αυτόματα το assets/site.js -->
+  <header id="site-header"></header>
+
+  <main>
+    <!-- ===== ΖΩΝΗ ΤΙΤΛΟΥ ===== -->
+    <section class="page-head bleed"><div class="wrap">
+      <p class="eyebrow">Ερευνητικό ερώτημα · Αριθμός &amp; ΤΝ</p>
+      <h1>Η αίσθηση του αριθμού στην ΤΝ: To Err Is Human?</h1>
+      <p class="lead">Κάνουν οι μηχανές λάθη στις ποσότητες όπως εμείς;</p>
+    </div></section>
+
+    <div class="wrap">
+      <div class="text">
+        <h2 id="erotima">Το ερώτημα</h2>
+        <p>Οι άνθρωποι αντιλαμβάνονται τις ποσότητες με χαρακτηριστικά λάθη. Όταν εκτιμάμε πόσες κουκκίδες βλέπουμε χωρίς να μετρήσουμε, οι εκτιμήσεις μας γίνονται λιγότερο ακριβείς ανάλογα με τον αριθμό (νόμος του Weber), μετατοπίζονται αφού κοιτάξουμε για λίγο πολλές ή λίγες κουκκίδες (προσαρμογή), και η βεβαιότητά μας ακολουθεί αυτά τα λάθη. Κάνουν τα μοντέλα τεχνητής νοημοσύνης που βλέπουν και μετρούν τα ίδια λάθη ή άλλα;</p>
+        <p>Αν το μοτίβο των λαθών είναι χαρακτηριστικά ανθρώπινο, θα μπορούσε να γίνει δοκιμασία για το αν μια απάντηση έρχεται από άνθρωπο ή από μηχανή: ένα «CAPTCHA των αριθμών», ένα νέο είδος τεστ Turing, που δεν στηρίζεται στη σωστή απάντηση αλλά στο να κάνεις λάθος όπως οι άνθρωποι.</p>
+        <h2 id="ti-yparxei">Τι υπάρχει</h2>
+        <p>Ένα πρωτότυπο που λειτουργεί, το παιχνίδι <a href="https://ptheodoni.github.io/to-err-is-human/" target="_blank" rel="noopener"><i>To Err Is Human?</i> ↗</a>: ποια πλευρά έχει περισσότερες κουκκίδες, με σύντομους και μεγάλους χρόνους, με βαθμό βεβαιότητας μετά από κάθε απάντηση και με δοκιμασία προσαρμογής κατά τους Burr &amp; Ross (2008). Προς το παρόν ο αντίπαλος είναι προσομοιωμένη τεχνητή νοημοσύνη.</p>
+        <h2 id="anoixta">Τι μένει ανοιχτό</h2>
+        <ul>
+          <li>Να περάσουν οι ίδιες εικόνες από πραγματικά μοντέλα όρασης και γλώσσας και να καταγραφούν οι απαντήσεις και τα λάθη τους.</li>
+          <li>Να συλλεχθούν δεδομένα από πολλούς ανθρώπους και να συγκριθούν τα δύο μοτίβα: ακρίβεια, συστηματικό σφάλμα, προσαρμογή, βεβαιότητα.</li>
+          <li>Να διερευνηθεί τι θα χρειαζόταν μια τεχνητή νοημοσύνη, στην αρχιτεκτονική ή στην εκπαίδευσή της, για να κάνει λάθη όπως ο άνθρωπος, και τι μας λέει αυτό για το πώς αντιλαμβανόμαστε τον αριθμό.</li>
+        </ul>
+        <h2 id="asxolisou">Ασχολήσου με αυτό</h2>
+        <p>Το ερώτημα δεν το ακολουθούμε συστηματικά αυτή τη στιγμή. Όποιος ή όποια θέλει να ασχοληθεί, μόνος/η ή μαζί με το εργαστήριο, είναι ευπρόσδεκτος/η. Ζητάμε μόνο να αναφέρεται το εργαστήριο και η αρχική ιδέα. <a href="mailto:info@noes.gr?subject=Number%20sense%20in%20AI">Γράψε μας στο info@noes.gr</a>.</p>
+        <h3>Βιβλιογραφία</h3>
+        <ul class="refs">
+          <li>Burr, D. and Ross, J. (2008). A visual sense of number. <i>Current Biology</i> 18(6), 425–428.</li>
+          <li>Dehaene, S. (2011). <i>The Number Sense: How the Mind Creates Mathematics</i>, αναθεωρημένη έκδοση. Oxford University Press.</li>
+          <li>Feigenson, L., Dehaene, S. and Spelke, E. (2004). Core systems of number. <i>Trends in Cognitive Sciences</i> 8(7), 307–314.</li>
+        </ul>
+        <p><a href="../erotimata/">← Ερευνητικά ερωτήματα</a></p>
+      </div>
+    </div>
+  
+  </main>
+
+  <!-- Υποσέλιδο: το γεμίζει αυτόματα το assets/site.js -->
+  <footer id="site-footer"></footer>
+  <script src="../../../assets/site.js?v=20261226a"></script>
+</body>
+</html>
