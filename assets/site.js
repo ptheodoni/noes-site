@@ -34,6 +34,7 @@
         { id: "femme", label: "FemMe Radio ↗", href: "https://www.femme-radio.gr" },
         { id: "logoplex", label: "Logoplex", href: "dimiourgies/logoplex/" },
         { id: "ellinides", label: "Ελληνίδες διανοούμενες", href: "ereuna/theodoni-lab/ellinides/" },
+        { id: "gynaikes-filosofoi", label: "Γυναίκες φιλόσοφοι του κόσμου", href: "ereuna/theodoni-lab/gynaikes-filosofoi/" },
         { id: "call-idea", label: "Έχεις μια ιδέα;", href: "dimiourgies/#idea", cls: "call" }
       ] },
       { id: "sxetika", label: "Σχετικά", href: "sxetika/", sub: [
@@ -65,6 +66,7 @@
         { id: "femme", label: "FemMe Radio ↗", href: "https://www.femme-radio.gr" },
         { id: "logoplex", label: "Logoplex", href: "en/creations/logoplex/" },
         { id: "greek-women", label: "Greek women intellectuals", href: "en/research/theodoni-lab/greek-women-intellectuals/" },
+        { id: "world-women", label: "Women philosophers of the world", href: "en/research/theodoni-lab/women-philosophers-of-the-world/" },
         { id: "call-idea", label: "Have an idea?", href: "en/creations/#idea", cls: "call" }
       ] },
       { id: "about", label: "About", href: "en/about/", sub: [
