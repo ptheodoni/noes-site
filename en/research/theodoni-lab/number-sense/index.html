@@ -9,7 +9,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- Ο τίτλος στην καρτέλα του browser και στη Google -->
-  <title>Number Sense in AI — Theodoni Lab — Noes</title>
+  <title>Number Sense in Brains and Machines — Theodoni Lab — Noes</title>
   <!-- Η περιγραφή που δείχνει η Google κάτω από τον τίτλο -->
   <meta name="description" content="Research question of the Theodoni Lab: do AI models make human-like errors in number perception?">
   <!-- Η ίδια σελίδα στην άλλη γλώσσα (για το κουμπί English/Ελληνικά) -->
@@ -27,33 +27,27 @@
   <main>
     <!-- ===== ΖΩΝΗ ΤΙΤΛΟΥ ===== -->
     <section class="page-head bleed"><div class="wrap">
-      <p class="eyebrow">Research question · Number &amp; AI</p>
-      <h1>Number Sense in AI: To Err Is Human?</h1>
-      <p class="lead">Do machines misjudge quantities the way we do?</p>
+      <p class="eyebrow">Research question · Number &amp; AI consciousness</p>
+      <h1>Number Sense in Brains and Machines</h1>
+      <p class="lead">A test case for assessing AI consciousness</p>
     </div></section>
 
     <div class="wrap">
       <div class="text">
-        <h2 id="question">The question</h2>
-        <p>Humans perceive quantities with characteristic errors. When we estimate how many dots we see without counting, our estimates grow less precise in proportion to the number (Weber’s law), they shift after we look for a while at many or few dots (adaptation), and our confidence follows these errors. Do AI models that see and count make the same errors, or different ones?</p>
-        <p>If the pattern of errors is distinctively human, it could become a test of whether an answer comes from a person or a machine: a “number CAPTCHA”, a new kind of Turing test, based not on getting the answer right but on getting it wrong the way humans do.</p>
-        <p>The idea was developed by Dr. Panagiota Theodoni together with <a href="https://myyim.github.io" target="_blank" rel="noopener">Dr. Man Yi Yim ↗</a>, computational neuroscientist working on AI and mathematics.</p>
+        <h2 id="abstract">Abstract</h2>
+        <p>Current assessments of AI consciousness rely solely on behavior. This is the “gaming problem”: the old problem of behaviorism, where the same behavior can arise from very different mechanisms, applied to AI. Cognitive science tackles it by tying behavior to mechanism; we do the same for AI, using number.</p>
+        <p>We choose number because it is both perceived analogically and known symbolically. AI models clearly have the symbols. The question is whether they also have the perception, and whether it requires vision or can be acquired from language alone. In humans both forms are well mapped:</p>
+        <p>(a) Small sets are grasped at a glance (subitizing), and numerosity is perceived directly: a swarm of birds is seen as a whole before any counting, what Husserl called “figural moments”. (b) Larger sets are perceived as approximate magnitudes whose imprecision grows with size (Weber’s law). (c) A single operation can run unconsciously, whereas chaining two operations requires conscious access. (d) Number-selective neurons respond to a set of dots and, after monkeys learn symbols, to the corresponding numeral.</p>
+        <p>Today’s model failures, such as counting objects in an image or reading a value off a chart, say little: tomorrow’s models may not fail. We therefore look at the shape of errors, for instance, estimates vary in proportion to the number: twice the number, twice the spread (Weber’s law), errors grow when two numbers are close (distance effect), areas and chart values are underestimated even by experts, and after viewing many dots, a set looks smaller (adaptation).</p>
+        <p>Current models may lack the perception, rebuild it from text, or acquire it from visual input. We test open-weights models with matched text-only and vision versions (e.g. Qwen, Qwen-VL) and frontier models (e.g. GPT, Claude, Gemini) for behavior, in two steps:</p>
+        <p>(1) Error signatures. Vision-language models perform visual tasks (dots, charts, a graded “when is it a heap?” judgment) and both text-only and vision-language models perform symbolic tasks (number lines, decimal comparisons). Signatures are compared with published human data and, subject to ethics approval, new online adult data. Models also report confidence, compared with token probabilities (metacognition, a proposed indicator of AI consciousness), and decide when a glance suffices and when to count with a tool (epistemic agency). We have already built a prototype as an interactive test, “To Err Is Human?”.</p>
+        <p>(2) Mechanism. With linear probes on small open-weights models (e.g. VLM-Lens), we look for units analogous to number neurons, invariant across 3, three, ●●●, τρία and 三 (in vision-language models, image and text codes for number are separate), and test whether their activity shows analogue signatures (nearby numbers overlapping, precision falling with size) and whether the model’s estimation errors, if any, already appear there; where feasible, we also test whether “1+1” and “one plus one” share a mechanism. As a control, a model instructed to imitate humans should compute the exact answer and then add error. Probing should find the exact value inside, and its confidence should not track its errors, as human confidence does.</p>
+        <p>Number sense is not a marker of consciousness but a test case, studied well enough in humans to check whether a method can tell imitated from mechanistic signatures. The proposed research tests whether current models perceive number analogically or only know its symbols. It provides a method grounded in cognitive neuroscience and the phenomenology of number, developed in an emotionally neutral domain. It helps developers and policymakers neither over-attribute experience to fluent systems nor dismiss it in systems that merely fail at counting.</p>
+        <p>Proposal by <b>Dr. Panagiota Theodoni</b> and <a href="https://myyim.github.io" target="_blank" rel="noopener"><b>Dr. Man Yi Yim</b> ↗</a> (2026).</p>
         <h2 id="what-exists">What exists</h2>
-        <p>A working prototype, the game <a href="https://ptheodoni.github.io/to-err-is-human/" target="_blank" rel="noopener"><i>To Err Is Human?</i> ↗</a>: which side has more dots, at short and long viewing times, with confidence ratings after each answer and an adaptation test after Burr &amp; Ross (2008). For now the opponent is a simulated AI.</p>
-        <h2 id="open">What remains open</h2>
-        <ul>
-          <li>Run the same pictures through real vision–language models and record their answers and errors.</li>
-          <li>Collect human data at scale and compare the two patterns: precision, bias, adaptation, confidence.</li>
-          <li>Ask what an AI would need, in its architecture or training, to err like a human, and what that says about how humans perceive number.</li>
-        </ul>
+        <p>A working prototype, the interactive test <a href="https://ptheodoni.github.io/to-err-is-human/" target="_blank" rel="noopener"><i>To Err Is Human?</i> ↗</a>: which side has more dots, at short and long viewing times, with confidence ratings after each answer and an adaptation test after Burr &amp; Ross (2008). For now the opponent is a simulated AI.</p>
         <h2 id="take-it-up">Take it up</h2>
         <p>The question is not being pursued systematically at the moment. Anyone who wants to take it up is welcome to, alone or together with the lab. We only ask that the lab and the original idea, by Panagiota Theodoni and Man Yi Yim, be acknowledged. <a href="mailto:info@noes.gr?subject=Number%20sense%20in%20AI">Write to us at info@noes.gr</a>.</p>
-        <h3>References</h3>
-        <ul class="refs">
-          <li>Burr, D. and Ross, J. (2008). A visual sense of number. <i>Current Biology</i> 18(6), 425–428.</li>
-          <li>Dehaene, S. (2011). <i>The Number Sense: How the Mind Creates Mathematics</i>, revised edition. Oxford University Press.</li>
-          <li>Feigenson, L., Dehaene, S. and Spelke, E. (2004). Core systems of number. <i>Trends in Cognitive Sciences</i> 8(7), 307–314.</li>
-        </ul>
         <p><a href="../research-questions/">← Research Questions</a></p>
       </div>
     </div>
