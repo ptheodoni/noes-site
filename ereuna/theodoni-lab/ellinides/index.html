@@ -484,7 +484,6 @@ const S=GRs?{tab:'Αναζήτηση',ph:'Γράψε ένα όνομα…',none:
 // Κανονικοποίηση: χωρίς τόνους/διακριτικά, πεζά, τελικό σίγμα = σίγμα
 const norm=x=>(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ').replace(/[^\p{L}\p{N} ]+/gu,' ').replace(/\s+/g,' ').trim();
 const li=document.createElement('li');li.className='srchli';li.innerHTML=`<a href="#" data-srch="1">⌕ ${S.tab}</a>`;document.getElementById('pnav').appendChild(li);
-const sg=document.createElement('li');sg.className='sugli';sg.innerHTML=`<a href="${MT}" title="info@noes.gr">✉ ${GRs?'Πρότεινε μια φιλόσοφο':'Suggest a philosopher'}</a>`;document.getElementById('pnav').appendChild(sg);
 const box=document.createElement('div');box.className='srch';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label',S.tab);
 box.innerHTML=`<div class="srchbar"><input type="text" placeholder="${S.ph}" aria-label="${S.ph}" autocomplete="off"><button type="button" aria-label="${S.close}" title="${S.close}">×</button></div><div class="srchres" aria-live="polite"></div>`;
 document.body.appendChild(box);
