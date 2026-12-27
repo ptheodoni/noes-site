@@ -417,6 +417,9 @@ const GRt=true;
 const ORD='MEPWRLSNAG'.split('');
 const TN=GRt?{M:'Μεταφυσική και κοσμολογία',E:'Ηθική και ο καλός βίος',P:'Πολιτική, νόμος και κοινωνία',W:'Γυναίκες, μόρφωση και ισότητα',R:'Θρησκεία, θεολογία και μυστικισμός',L:'Λογική, γνώση και επιχειρηματολογία',S:'Μαθηματικά, επιστήμη και ιατρική',N:'Νους, ψυχή και συναισθήματα',A:'Έρωτας και φιλία',G:'Γλώσσα, ποίηση και τέχνη'}
             :{M:'Metaphysics & cosmology',E:'Ethics & the good life',P:'Politics, law & society',W:'Women, education & equality',R:'Religion, theology & mysticism',L:'Logic, knowledge & argument',S:'Mathematics, science & medicine',N:'Mind, soul & emotions',A:'Love & friendship',G:'Language, poetry & art'};
+const SH=GRt?{M:'Μεταφυσική',E:'Ηθική',P:'Πολιτική',W:'Γυναίκες',R:'Θρησκεία',L:'Λογική',S:'Επιστήμη',N:'Νους',A:'Έρωτας',G:'Γλώσσα'}:{M:'Metaphysics',E:'Ethics',P:'Politics',W:'Women',R:'Religion',L:'Logic',S:'Science',N:'Mind',A:'Love',G:'Language'};
+const SU=GRt?{st:'Στατιστικά',li:'Λίστα',tot:'κάρτες με θέμα',per:'Ανά εποχή (% των καρτών κάθε εποχής)',num:'Με πόσα θέματα ασχολήθηκαν',one:'1 θέμα',more:'θέματα',co:'Μαζί με',coh:'Όσες ασχολήθηκαν με «%» ασχολήθηκαν και με:',also:'ασχολήθηκαν και με άλλο θέμα',pick:'Διάλεξε θέμα πάνω για να δεις με τι άλλο συνδυάζεται. Πάτα μια γραμμή για να δεις αυτές τις γυναίκες στον χάρτη.',both:'και',note:'Μετράμε κάρτες· λίγες είναι ομαδικές. Οι αριθμοί δείχνουν και τι διασώθηκε.'}
+            :{st:'Statistics',li:'List',tot:'cards with a topic',per:'By period (% of each period’s cards)',num:'How many topics they took up',one:'1 topic',more:'topics',co:'Together with',coh:'Of those who took up “%”, these also took up:',also:'also took up another topic',pick:'Pick a topic above to see what it combines with. Click a row to see those women on the map.',both:'and',note:'We count cards; a few are group cards. The numbers also reflect what survived.'};
 const U=GRt?{tab:'Θέματα',head:'Για τι έγραφαν και μιλούσαν',hint:'Διάλεξε ένα θέμα: ανάβουν στον χάρτη οι τόποι των γυναικών που μίλησαν γι’ αυτό. Μια γυναίκα μπορεί να ανήκει σε περισσότερα θέματα.',close:'Κλείσιμο',w:'γυναίκες'}
            :{tab:'Topics',head:'What they wrote and spoke about',hint:'Pick a topic: the places of the women who spoke about it light up on the map. A woman can belong to more than one topic.',close:'Close',w:'women'};
 const steps=[...document.querySelectorAll('.step.person')];
@@ -426,12 +429,28 @@ steps.forEach(s=>{(TP[s.dataset.name]||[]).forEach(k=>byT[k]&&byT[k].push(s))});
 const li=document.createElement('li');li.className='tpli';li.innerHTML=`<a href="#" data-tp="1">◈ ${U.tab}</a>`;
 const sli=document.querySelector('#pnav .srchli');sli?document.getElementById('pnav').insertBefore(li,sli):document.getElementById('pnav').appendChild(li);
 const box=document.createElement('div');box.className='tpbox';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label',U.tab);
-box.innerHTML=`<div class="tphead"><b>${U.head}</b><button type="button" aria-label="${U.close}" title="${U.close}">×</button></div><p class="tphint">${U.hint}</p><div class="tpchips">${ORD.map(k=>`<button type="button" data-k="${k}">${TN[k]} <span>${byT[k].length}</span></button>`).join('')}</div><div class="tplist"></div>`;
+box.innerHTML=`<div class="tphead"><b>${U.head}</b><span><button type="button" class="tpst">▤ ${SU.st}</button><button type="button" class="tpx" aria-label="${U.close}" title="${U.close}">×</button></span></div><p class="tphint">${U.hint}</p><div class="tpchips">${ORD.map(k=>`<button type="button" data-k="${k}">${TN[k]} <span>${byT[k].length}</span></button>`).join('')}</div><div class="tplist"></div>`;
 document.body.appendChild(box);
 const st=document.createElement('style');st.textContent=`
 .tpbox{position:fixed;z-index:7;top:4.4rem;left:max(16px,env(safe-area-inset-left,0px));width:min(32rem,calc(100vw - 32px));max-height:calc(100vh - 6rem);display:flex;flex-direction:column;background:#081832;border:1px solid var(--ochre);box-shadow:0 14px 40px rgba(0,0,0,.55)}
 .tphead{display:flex;align-items:center;justify-content:space-between;padding:.6rem .9rem;border-bottom:1px solid var(--rule);font:600 15px var(--ui,system-ui);color:var(--ink)}
-.tphead button{background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer;line-height:1}
+.tphead .tpx{background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer;line-height:1;vertical-align:middle}
+.tphead .tpst{background:none;border:1px solid var(--rule);color:var(--ink);font:500 12.5px var(--ui,system-ui);padding:.25rem .6rem;border-radius:999px;cursor:pointer;margin-right:.6rem}
+.tphead .tpst.on{background:var(--ochre);border-color:var(--ochre);color:#10213f}
+.tpbox.wide{width:min(44rem,calc(100vw - 32px))}
+.tpstats{padding:.4rem .9rem 1rem;color:var(--ink);font:400 13.5px/1.4 var(--ui,system-ui)}
+.tpstats h4{margin:1rem 0 .45rem;font:600 13px var(--ui,system-ui);color:var(--ochre);text-transform:uppercase;letter-spacing:.05em}
+.tplist .tpbar{display:grid;grid-template-columns:11rem 1fr 4.6rem;align-items:center;gap:.6rem;margin:.22rem 0;background:none;border:0;color:var(--ink);font:400 13.5px/1.3 var(--ui,system-ui);width:100%;text-align:left;padding:.12rem 0;cursor:default}
+.tplist button.tpbar{cursor:pointer}.tplist button.tpbar:hover{background:rgba(217,164,65,.1)}.tplist button.tpbar:hover .tpb i{background:#f0c069}
+.tpb{height:.7rem;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}.tpb i{display:block;height:100%;background:var(--ochre)}
+.tpbar em{font-style:normal;color:var(--muted);text-align:right;font-size:12.5px}
+.tpheat{border-collapse:collapse;width:100%;font-size:12px}
+.tpheat th{font-weight:500;color:var(--muted);padding:.2rem .1rem;vertical-align:bottom}
+.tpheat thead th{writing-mode:vertical-rl;transform:rotate(180deg);height:5.2rem;text-align:left;white-space:nowrap}
+.tpheat tbody th{text-align:left;white-space:nowrap;padding-right:.5rem;color:var(--ink)}
+.tpheat td{text-align:center;padding:.32rem .1rem;border:1px solid rgba(8,24,50,1);color:#eef2ef;min-width:2rem}
+.tpheat td.hi{color:#10213f;font-weight:600}
+.tpnote{margin-top:1rem;color:var(--muted);font-size:12px}
 .tphint{margin:.55rem .9rem .2rem;color:var(--muted);font:400 13.5px/1.4 var(--ui,system-ui)}
 .tpchips{display:flex;flex-wrap:wrap;gap:6px;padding:.5rem .9rem .7rem;border-bottom:1px solid var(--rule)}
 .tpchips button,.tps button{background:none;border:1px solid var(--rule);color:var(--ink);font:500 13px var(--ui,system-ui);padding:.3rem .6rem;border-radius:999px;cursor:pointer}
@@ -453,7 +472,32 @@ function tpShow(k){curK=k;box.querySelectorAll('.tpchips button').forEach(b=>b.c
   list.scrollTop=0;
   const places=[...new Set(ws.map(s=>s.dataset.focus).filter(Boolean))];
   const V=VIEWS.world||VIEWS.med||Object.values(VIEWS)[0];
-  go(V,places,null,'',`${TN[k]} · ${ws.length} ${U.w}`)}
+  go(V,places,null,'',`${TN[k]} · ${ws.length} ${U.w}`);
+  if(view==='stats')tpStats()}
+let view='list';
+function pct(a,b){return b?Math.round(100*a/b):0}
+function bar(label,n,tot,attrs){const P=pct(n,tot);return `<${attrs?'button type="button" class="tpbar" '+attrs:'div class="tpbar"'}><span>${label}</span><span class="tpb"><i style="width:${P}%"></i></span><em>${n} · ${P}%</em></${attrs?'button':'div'}>`}
+function tpStats(){const tg=steps.filter(s=>(TP[s.dataset.name]||[]).length),N=tg.length;let h=`<div class="tpstats"><p><b>${N}</b> ${SU.tot}</p>`;
+  h+=ORD.map(k=>bar(TN[k],byT[k].length,N,`data-k1="${k}"`)).join('');
+  // ανά εποχή: θερμικός πίνακας
+  h+=`<h4>${SU.per}</h4><table class="tpheat"><thead><tr><th></th>${ORD.map(k=>`<th title="${TN[k]}">${SH[k]}</th>`).join('')}</tr></thead><tbody>`;
+  for(const p of PER){const ps=tg.filter(s=>s.dataset.page===p[0]);if(!ps.length)continue;
+    h+=`<tr><th>${p[1]} <span style="color:var(--muted)">(${ps.length})</span></th>`+ORD.map(k=>{const v=pct(ps.filter(s=>TP[s.dataset.name].includes(k)).length,ps.length);return `<td class="${v>=45?'hi':''}" style="background:rgba(217,164,65,${Math.min(1,v/70).toFixed(2)})" title="${TN[k]} · ${p[1]}: ${v}%">${v}</td>`}).join('')+'</tr>'}
+  h+='</tbody></table>';
+  // πόσα θέματα
+  const cnt={};tg.forEach(s=>{const n=TP[s.dataset.name].length;cnt[n]=(cnt[n]||0)+1});
+  h+=`<h4>${SU.num}</h4>`+Object.keys(cnt).sort().map(n=>bar(n==1?SU.one:`${n} ${SU.more}`,cnt[n],N)).join('');
+  // συνδυασμοί με το επιλεγμένο θέμα
+  const k=curK||'W',ws=byT[k],oth=ws.filter(s=>TP[s.dataset.name].length>1).length;
+  h+=`<h4>${SU.co}: ${TN[k]}</h4><p>${SU.coh.replace('%',TN[k])}</p><p style="color:var(--muted)">${oth} / ${ws.length} (${pct(oth,ws.length)}%) ${SU.also}</p>`;
+  h+=ORD.filter(x=>x!==k).map(x=>[x,ws.filter(s=>TP[s.dataset.name].includes(x)).length]).sort((a,b)=>b[1]-a[1]).map(([x,n])=>bar(TN[x],n,ws.length,`data-k2="${k}${x}"`)).join('');
+  h+=`<p class="tpnote">${SU.pick}<br>${SU.note}</p></div>`;list.innerHTML=h}
+function tpView(v){view=v;box.classList.toggle('wide',v==='stats');box.querySelector('.tpst').classList.toggle('on',v==='stats');box.querySelector('.tpst').innerHTML=v==='stats'?`☰ ${SU.li}`:`▤ ${SU.st}`;
+  if(v==='stats')tpStats();else if(curK)tpShow(curK);else list.innerHTML=''}
+function tpSet(ws,label){window.__tf=new Set(ws.map(s=>s.id));
+  list.innerHTML=ws.map(s=>`<button type="button" data-id="${s.id}">${s.dataset.name}<small>${(s.querySelector('.date')||{}).textContent||''}${perName[s.dataset.page]?' · '+perName[s.dataset.page]:''}</small></button>`).join('');list.scrollTop=0;
+  const places=[...new Set(ws.map(s=>s.dataset.focus).filter(Boolean))];const V=VIEWS.world||VIEWS.med||Object.values(VIEWS)[0];
+  go(V,places,null,'',`${label} · ${ws.length} ${U.w}`)}
 function tpOpen(k){box.hidden=false;if(k)tpShow(k)}
 function tpClose(){box.hidden=true;window.__tf=null}
 function tpGo(s){tpClose();const pg=(location.hash||'').slice(1);
@@ -461,7 +505,12 @@ function tpGo(s){tpClose();const pg=(location.hash||'').slice(1);
   if(s.dataset.page===pg){s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});activate(s)}
   else{const jump=()=>{s.scrollIntoView({behavior:'auto',block:'start'});activate(s)};addEventListener('hashchange',()=>{setTimeout(jump,60);setTimeout(jump,400)},{once:true});location.hash=s.dataset.page}}
 li.addEventListener('click',e=>{e.preventDefault();box.hidden?tpOpen(curK):tpClose()});
-box.querySelector('.tphead button').addEventListener('click',tpClose);
+box.querySelector('.tpx').addEventListener('click',tpClose);
+box.querySelector('.tpst').addEventListener('click',()=>tpView(view==='stats'?'list':'stats'));
+list.addEventListener('click',e=>{const b1=e.target.closest('[data-k1]');if(b1){view='list';tpView('list');tpShow(b1.dataset.k1);return}
+  const b2=e.target.closest('[data-k2]');if(b2){const [a,b]=b2.dataset.k2.split('');tpView('list');view='list';
+    box.querySelectorAll('.tpchips button').forEach(x=>x.classList.remove('on'));
+    tpSet(byT[a].filter(s=>TP[s.dataset.name].includes(b)),`${TN[a]} ${SU.both} ${TN[b]}`)}});
 box.querySelector('.tpchips').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)tpShow(b.dataset.k)});
 list.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)tpGo(document.getElementById(b.dataset.id))});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)tpClose()});
