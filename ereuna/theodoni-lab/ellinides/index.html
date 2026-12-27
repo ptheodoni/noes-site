@@ -418,8 +418,8 @@ const ORD='MEPWRLSNAG'.split('');
 const TN=GRt?{M:'Μεταφυσική και κοσμολογία',E:'Ηθική και ο καλός βίος',P:'Πολιτική, νόμος και κοινωνία',W:'Γυναίκες, μόρφωση και ισότητα',R:'Θρησκεία, θεολογία και μυστικισμός',L:'Λογική, γνώση και επιχειρηματολογία',S:'Μαθηματικά, επιστήμη και ιατρική',N:'Νους, ψυχή και συναισθήματα',A:'Έρωτας και φιλία',G:'Γλώσσα, ποίηση και τέχνη'}
             :{M:'Metaphysics & cosmology',E:'Ethics & the good life',P:'Politics, law & society',W:'Women, education & equality',R:'Religion, theology & mysticism',L:'Logic, knowledge & argument',S:'Mathematics, science & medicine',N:'Mind, soul & emotions',A:'Love & friendship',G:'Language, poetry & art'};
 const SH=GRt?{M:'Μεταφυσική',E:'Ηθική',P:'Πολιτική',W:'Γυναίκες',R:'Θρησκεία',L:'Λογική',S:'Επιστήμη',N:'Νους',A:'Έρωτας',G:'Γλώσσα'}:{M:'Metaphysics',E:'Ethics',P:'Politics',W:'Women',R:'Religion',L:'Logic',S:'Science',N:'Mind',A:'Love',G:'Language'};
-const SU=GRt?{st:'Στατιστικά',li:'Λίστα',tot:'κάρτες με θέμα',per:'Ανά εποχή (% των καρτών κάθε εποχής)',num:'Με πόσα θέματα ασχολήθηκαν',one:'1 θέμα',more:'θέματα',co:'Μαζί με',coh:'Όσες ασχολήθηκαν με «%» ασχολήθηκαν και με:',also:'ασχολήθηκαν και με άλλο θέμα',pick:'Διάλεξε θέμα πάνω για να δεις με τι άλλο συνδυάζεται. Πάτα μια γραμμή για να δεις αυτές τις γυναίκες στον χάρτη.',both:'και',note:'Μετράμε κάρτες· λίγες είναι ομαδικές. Οι αριθμοί δείχνουν και τι διασώθηκε.'}
-            :{st:'Statistics',li:'List',tot:'cards with a topic',per:'By period (% of each period’s cards)',num:'How many topics they took up',one:'1 topic',more:'topics',co:'Together with',coh:'Of those who took up “%”, these also took up:',also:'also took up another topic',pick:'Pick a topic above to see what it combines with. Click a row to see those women on the map.',both:'and',note:'We count cards; a few are group cards. The numbers also reflect what survived.'};
+const SU=GRt?{st:'Στατιστικά',li:'Λίστα',tot:'κάρτες με θέμα',per:'Ανά εποχή (% των καρτών κάθε εποχής)',num:'Με πόσα θέματα ασχολήθηκαν',mx:'Ποια θέματα συνδυάζονται (κάρτες με τα δύο θέματα· στη διαγώνιο το σύνολο του θέματος)',one:'1 θέμα',more:'θέματα',co:'Μαζί με',coh:'Όσες ασχολήθηκαν με «%» ασχολήθηκαν και με:',also:'ασχολήθηκαν και με άλλο θέμα',pick:'Διάλεξε θέμα πάνω για να δεις με τι άλλο συνδυάζεται. Πάτα μια γραμμή για να δεις αυτές τις γυναίκες στον χάρτη.',both:'και',note:'Μετράμε κάρτες· λίγες είναι ομαδικές. Οι αριθμοί δείχνουν και τι διασώθηκε.'}
+            :{st:'Statistics',li:'List',tot:'cards with a topic',per:'By period (% of each period’s cards)',num:'How many topics they took up',mx:'Which topics go together (cards with both topics; the diagonal shows each topic’s total)',one:'1 topic',more:'topics',co:'Together with',coh:'Of those who took up “%”, these also took up:',also:'also took up another topic',pick:'Pick a topic above to see what it combines with. Click a row to see those women on the map.',both:'and',note:'We count cards; a few are group cards. The numbers also reflect what survived.'};
 const U=GRt?{tab:'Θέματα',head:'Για τι έγραφαν και μιλούσαν',hint:'Διάλεξε ένα θέμα: ανάβουν στον χάρτη οι τόποι των γυναικών που μίλησαν γι’ αυτό. Μια γυναίκα μπορεί να ανήκει σε περισσότερα θέματα.',close:'Κλείσιμο',w:'γυναίκες'}
            :{tab:'Topics',head:'What they wrote and spoke about',hint:'Pick a topic: the places of the women who spoke about it light up on the map. A woman can belong to more than one topic.',close:'Close',w:'women'};
 const steps=[...document.querySelectorAll('.step.person')];
@@ -451,6 +451,8 @@ const st=document.createElement('style');st.textContent=`
 .tpheat td{text-align:center;padding:.32rem .1rem;border:1px solid rgba(8,24,50,1);color:#eef2ef;min-width:2rem}
 .tpheat td.hi{color:#10213f;font-weight:600}
 .tpnote{margin-top:1rem;color:var(--muted);font-size:12px}
+.tpmx td.dg{background:rgba(255,255,255,.08);color:var(--muted);font-style:italic}
+.tpmx td[data-k2]:hover{outline:2px solid #f0c069;outline-offset:-2px}
 .tphint{margin:.55rem .9rem .2rem;color:var(--muted);font:400 13.5px/1.4 var(--ui,system-ui)}
 .tpchips{display:flex;flex-wrap:wrap;gap:6px;padding:.5rem .9rem .7rem;border-bottom:1px solid var(--rule)}
 .tpchips button,.tps button{background:none;border:1px solid var(--rule);color:var(--ink);font:500 13px var(--ui,system-ui);padding:.3rem .6rem;border-radius:999px;cursor:pointer}
@@ -487,6 +489,13 @@ function tpStats(){const tg=steps.filter(s=>(TP[s.dataset.name]||[]).length),N=t
   // πόσα θέματα
   const cnt={};tg.forEach(s=>{const n=TP[s.dataset.name].length;cnt[n]=(cnt[n]||0)+1});
   h+=`<h4>${SU.num}</h4>`+Object.keys(cnt).sort().map(n=>bar(n==1?SU.one:`${n} ${SU.more}`,cnt[n],N)).join('');
+  // πίνακας θέμα × θέμα: πόσες κάρτες έχουν και τα δύο
+  const both=(a,b)=>byT[a].filter(s=>TP[s.dataset.name].includes(b)).length;
+  let mxv=1;ORD.forEach(a=>ORD.forEach(b=>{if(a!==b)mxv=Math.max(mxv,both(a,b))}));
+  h+=`<h4>${SU.mx}</h4><table class="tpheat tpmx"><thead><tr><th></th>${ORD.map(k=>`<th title="${TN[k]}">${SH[k]}</th>`).join('')}</tr></thead><tbody>`;
+  for(const a of ORD){h+=`<tr><th title="${TN[a]}">${SH[a]}</th>`+ORD.map(b=>{if(a===b)return `<td class="dg" title="${TN[a]}: ${byT[a].length}">${byT[a].length}</td>`;
+      const v=both(a,b);return `<td class="${v/mxv>=.6?'hi':''}" data-k2="${a}${b}" style="cursor:${v?'pointer':'default'};background:rgba(217,164,65,${(v/mxv).toFixed(2)})" title="${TN[a]} + ${TN[b]}: ${v}">${v||''}</td>`}).join('')+'</tr>'}
+  h+='</tbody></table>';
   // συνδυασμοί με το επιλεγμένο θέμα
   const k=curK||'W',ws=byT[k],oth=ws.filter(s=>TP[s.dataset.name].length>1).length;
   h+=`<h4>${SU.co}: ${TN[k]}</h4><p>${SU.coh.replace('%',TN[k])}</p><p style="color:var(--muted)">${oth} / ${ws.length} (${pct(oth,ws.length)}%) ${SU.also}</p>`;
