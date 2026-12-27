@@ -413,11 +413,14 @@ document.fonts&&document.fonts.ready.then(draw);
 /* ===== Αναζήτηση: γράφεις ένα όνομα και πας κατευθείαν στην κάρτα της ===== */
 {
 const GRs=true;
-const S=GRs?{tab:'Αναζήτηση',ph:'Γράψε ένα όνομα…',none:'Δεν είναι (ακόμη) στον χάρτη.',miss:'Λείπει κάποια; Γράψε μας στο <a href="mailto:info@noes.gr">info@noes.gr</a>.',close:'Κλείσιμο',more:'ακόμη'}
-            :{tab:'Search',ph:'Type a name…',none:'Not on the map (yet).',miss:'Is someone missing? Write to us at <a href="mailto:info@noes.gr">info@noes.gr</a>.',close:'Close',more:'more'};
+// Email με έτοιμο θέμα και πρότυπο για να προτείνει κανείς μια φιλόσοφο που λείπει
+const MT='mailto:info@noes.gr?subject='+encodeURIComponent((GRs?'Πρόταση για τον χάρτη: μια γυναίκα φιλόσοφος':'Suggestion for the map: a woman philosopher')+' ('+document.title.split(' — ')[0]+')')+'&body='+encodeURIComponent(GRs?'Όνομα:\nΠότε έζησε:\nΠού:\nΤι έγραψε ή τι είπε:\nΜια πηγή (βιβλίο, άρθρο ή σύνδεσμος):\n':'Name:\nWhen she lived:\nWhere:\nWhat she wrote or said:\nA source (book, article or link):\n');
+const S=GRs?{tab:'Αναζήτηση',ph:'Γράψε ένα όνομα…',none:'Δεν είναι (ακόμη) στον χάρτη.',miss:'Λείπει κάποια; Γράψε μας στο <a href="'+MT+'">info@noes.gr</a>.',close:'Κλείσιμο',more:'ακόμη'}
+            :{tab:'Search',ph:'Type a name…',none:'Not on the map (yet).',miss:'Is someone missing? Write to us at <a href="'+MT+'">info@noes.gr</a>.',close:'Close',more:'more'};
 // Κανονικοποίηση: χωρίς τόνους/διακριτικά, πεζά, τελικό σίγμα = σίγμα
 const norm=x=>(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ').replace(/[^\p{L}\p{N} ]+/gu,' ').replace(/\s+/g,' ').trim();
 const li=document.createElement('li');li.className='srchli';li.innerHTML=`<a href="#" data-srch="1">⌕ ${S.tab}</a>`;document.getElementById('pnav').appendChild(li);
+const sg=document.createElement('li');sg.className='sugli';sg.innerHTML=`<a href="${MT}" title="info@noes.gr">✉ ${GRs?'Πρότεινε μια φιλόσοφο':'Suggest a philosopher'}</a>`;document.getElementById('pnav').appendChild(sg);
 const box=document.createElement('div');box.className='srch';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label',S.tab);
 box.innerHTML=`<div class="srchbar"><input type="text" placeholder="${S.ph}" aria-label="${S.ph}" autocomplete="off"><button type="button" aria-label="${S.close}" title="${S.close}">×</button></div><div class="srchres" aria-live="polite"></div>`;
 document.body.appendChild(box);
