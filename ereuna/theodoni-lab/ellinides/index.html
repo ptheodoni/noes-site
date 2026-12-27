@@ -410,6 +410,70 @@ addEventListener('resize',resize);resize();
 (function(){const ol=document.getElementById('pnav');ol.insertAdjacentHTML('afterbegin',"<li><a href=\"../../../en/research/theodoni-lab/greek-women-intellectuals/\" class=\"backa\" lang=\"en\" hreflang=\"en\">English</a></li>");ol.insertAdjacentHTML('afterbegin',"<li><a href=\"../\" class=\"backa\">\u2190 Theodoni Lab</a></li>");})();
 document.fonts&&document.fonts.ready.then(draw);
 
+/* ===== Θέματα: διαλέγεις ένα θέμα, ανάβουν οι κουκκίδες των γυναικών που μίλησαν γι' αυτό ===== */
+{
+const TP={"Σαπφώ": ["A", "G"], "Κλεοβουλίνη": ["G", "L"], "Ήριννα": ["A", "G"], "Δαμοφύλη": ["A", "G"], "Τελέσιλλα": ["G", "P", "R"], "Αίθρα": [], "Πολυγνώτη": [], "Θεανώ": ["E", "R"], "Αισάρα": ["E", "N", "P"], "Δεινώ": [], "Δαμώ": [], "Βιτάλη": [], "Μυία": ["E", "W"], "Τιμύχα": ["E"], "Αβροτέλεια": [], "Χειλωνίς, Κρατησίκλεια, Κλεαίχμα, Νεστεάδουσα": [], "Εχεκράτεια": [], "Βοιώ, Βαβέλυμα": [], "Τυρσηνίς": [], "Φιλτύς": [], "Βυνδακίς": [], "Οκκελώ, Εκκελώ": [], "Πεισιρρόδη": [], "Αριγνώτη": ["M", "R"], "Διοτίμα": ["A", "M"], "Ασπασία": ["G", "P"], "Αξιοθέα": ["W"], "Λασθένεια": [], "Θεμιστόκλεια": ["E", "R"], "Λυσιμάχη": ["R"], "Ιππαρχία": ["E", "L", "W"], "Αρήτη": ["E"], "Νικαρέτη": [], "Λεόντιον": ["E", "L"], "Θεμίστη": ["E"], "Βατίς": ["E"], "Μαμμάριον, Ηδεία, Νικίδιον, Βοΐδιον, Δημητρία, Ερώτιον": ["E"], "Πτολεμαΐς": ["G", "L", "S"], "Μενεξένη, Αργεία, Θεογνίς, Αρτεμισία, Παντάκλεια": ["L"], "Μυρώ": ["G"], "Περικτιόνη ΙΙ": ["L", "M", "S"], "Φίντυς": ["E", "W"], "Περικτιόνη Ι": ["E", "W"], "Μελίσσα": ["E", "W"], "Πυθιάς": [], "Αγνοδίκη": ["S", "W"], "Αγλαονίκη": ["S"], "Αντιοχίς": ["S"], "Εστιαία": ["G"], "Αγαλλίς": ["G"], "Γεμίνα, Αμφίκλεια": [], "Σωσιπάτρα": ["M", "R"], "Μακρίνα": ["M", "N", "R"], "Πανδροσίων": ["S"], "Υπατία": ["M", "S"], "Ασκληπιγένεια": ["M", "R"], "Αιδεσία": [], "Θεοδώρα της Εμέσης": ["M"], "Κλέα": ["E", "R", "W"], "Παμφίλη της Επιδαύρου": ["S"], "Τιμοξένα": ["E", "W"], "Αικατερίνη της Αλεξάνδρειας": ["L", "R"], "Αμμά Συγκλητική": ["E", "N", "R"], "Αμμά Θεοδώρα": ["E", "R"], "Αμμά Σάρρα": ["R", "W"], "Μαρία η Ιουδαία": ["M", "S"], "Κλεοπάτρα η αλχημίστρια": ["M", "S"], "Μητροδώρα": ["S", "W"], "Αιλία Ευδοκία": ["G", "R"], "Κασσιανή": ["E", "G", "N", "R"], "Άννα Κομνηνή": ["M", "S"], "Θεοδώρα Ραούλαινα": ["G", "R"], "Ειρήνη Χούμναινα": ["M", "R"], "Θεοδώρα (αυτοκράτειρα)": ["P", "W"], "Ευδοκία Μακρεμβολίτισσα": ["G"], "Αλεξάνδρα (Λοξάνδρα) Μαυροκορδάτου": [], "Ευανθία Καΐρη": ["W"], "Ελισάβετ Μουτζάν-Μαρτινέγκου": ["G", "W"], "Αικατερίνη Σούτζου": ["E", "P"], "Ραλλού Σούτζου-Μεϊδάν": ["E", "W"], "Καλλιρρόη Παρρέν": ["P", "W"], "Άννα Αποστολάκη": ["G"], "Έλλη Λαμπρίδη": ["L"]}; // όνομα κάρτας → κωδικοί θεμάτων (μία γυναίκα μπορεί να έχει πολλά)
+const GRt=true;
+const ORD='MEPWRLSNAG'.split('');
+const TN=GRt?{M:'Μεταφυσική και κοσμολογία',E:'Ηθική και ο καλός βίος',P:'Πολιτική, νόμος και κοινωνία',W:'Γυναίκες, μόρφωση και ισότητα',R:'Θρησκεία, θεολογία και μυστικισμός',L:'Λογική, γνώση και επιχειρηματολογία',S:'Μαθηματικά, επιστήμη και ιατρική',N:'Νους, ψυχή και συναισθήματα',A:'Έρωτας και φιλία',G:'Γλώσσα, ποίηση και τέχνη'}
+            :{M:'Metaphysics & cosmology',E:'Ethics & the good life',P:'Politics, law & society',W:'Women, education & equality',R:'Religion, theology & mysticism',L:'Logic, knowledge & argument',S:'Mathematics, science & medicine',N:'Mind, soul & emotions',A:'Love & friendship',G:'Language, poetry & art'};
+const U=GRt?{tab:'Θέματα',head:'Για τι έγραφαν και μιλούσαν',hint:'Διάλεξε ένα θέμα: ανάβουν στον χάρτη οι τόποι των γυναικών που μίλησαν γι’ αυτό. Μια γυναίκα μπορεί να ανήκει σε περισσότερα θέματα.',close:'Κλείσιμο',w:'γυναίκες'}
+           :{tab:'Topics',head:'What they wrote and spoke about',hint:'Pick a topic: the places of the women who spoke about it light up on the map. A woman can belong to more than one topic.',close:'Close',w:'women'};
+const steps=[...document.querySelectorAll('.step.person')];
+const perName=Object.fromEntries(PER.map(p=>[p[0],p[1]]));
+const byT={};ORD.forEach(k=>byT[k]=[]);
+steps.forEach(s=>{(TP[s.dataset.name]||[]).forEach(k=>byT[k]&&byT[k].push(s))});
+const li=document.createElement('li');li.className='tpli';li.innerHTML=`<a href="#" data-tp="1">◈ ${U.tab}</a>`;
+const sli=document.querySelector('#pnav .srchli');sli?document.getElementById('pnav').insertBefore(li,sli):document.getElementById('pnav').appendChild(li);
+const box=document.createElement('div');box.className='tpbox';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label',U.tab);
+box.innerHTML=`<div class="tphead"><b>${U.head}</b><button type="button" aria-label="${U.close}" title="${U.close}">×</button></div><p class="tphint">${U.hint}</p><div class="tpchips">${ORD.map(k=>`<button type="button" data-k="${k}">${TN[k]} <span>${byT[k].length}</span></button>`).join('')}</div><div class="tplist"></div>`;
+document.body.appendChild(box);
+const st=document.createElement('style');st.textContent=`
+.tpbox{position:fixed;z-index:7;top:4.4rem;left:max(16px,env(safe-area-inset-left,0px));width:min(32rem,calc(100vw - 32px));max-height:calc(100vh - 6rem);display:flex;flex-direction:column;background:#081832;border:1px solid var(--ochre);box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.tphead{display:flex;align-items:center;justify-content:space-between;padding:.6rem .9rem;border-bottom:1px solid var(--rule);font:600 15px var(--ui,system-ui);color:var(--ink)}
+.tphead button{background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer;line-height:1}
+.tphint{margin:.55rem .9rem .2rem;color:var(--muted);font:400 13.5px/1.4 var(--ui,system-ui)}
+.tpchips{display:flex;flex-wrap:wrap;gap:6px;padding:.5rem .9rem .7rem;border-bottom:1px solid var(--rule)}
+.tpchips button,.tps button{background:none;border:1px solid var(--rule);color:var(--ink);font:500 13px var(--ui,system-ui);padding:.3rem .6rem;border-radius:999px;cursor:pointer}
+.tpchips button span{color:var(--muted);margin-left:.2rem}
+.tpchips button:hover,.tps button:hover{border-color:var(--ochre)}
+.tpchips button.on{background:var(--ochre);border-color:var(--ochre);color:#10213f}
+.tpchips button.on span{color:#10213f}
+.tplist{overflow:auto}
+.tplist button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);color:var(--ink);font:400 16px/1.35 var(--body,serif);padding:.5rem .9rem;cursor:pointer}
+.tplist button:hover,.tplist button:focus-visible{background:rgba(217,164,65,.16);outline:none}
+.tplist small{display:block;color:var(--muted);font:500 12.5px var(--ui,system-ui);margin-top:.1rem}
+.tps{display:flex;flex-wrap:wrap;gap:5px;margin-top:.7rem}
+.tps button{font-size:12px;padding:.2rem .55rem;color:var(--muted)}`;
+document.head.appendChild(st);
+const list=box.querySelector('.tplist');let curK=null;
+function tpShow(k){curK=k;box.querySelectorAll('.tpchips button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  const ws=byT[k];window.__tf=new Set(ws.map(s=>s.id));
+  list.innerHTML=ws.map(s=>`<button type="button" data-id="${s.id}">${s.dataset.name}<small>${(s.querySelector('.date')||{}).textContent||''}${perName[s.dataset.page]?' · '+perName[s.dataset.page]:''}</small></button>`).join('');
+  list.scrollTop=0;
+  const places=[...new Set(ws.map(s=>s.dataset.focus).filter(Boolean))];
+  const V=VIEWS.world||VIEWS.med||Object.values(VIEWS)[0];
+  go(V,places,null,'',`${TN[k]} · ${ws.length} ${U.w}`)}
+function tpOpen(k){box.hidden=false;if(k)tpShow(k)}
+function tpClose(){box.hidden=true;window.__tf=null}
+function tpGo(s){tpClose();const pg=(location.hash||'').slice(1);
+  if(pg==='oles'&&typeof pickWoman==='function'){pickWoman(s.id,true);return}
+  if(s.dataset.page===pg){s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});activate(s)}
+  else{const jump=()=>{s.scrollIntoView({behavior:'auto',block:'start'});activate(s)};addEventListener('hashchange',()=>{setTimeout(jump,60);setTimeout(jump,400)},{once:true});location.hash=s.dataset.page}}
+li.addEventListener('click',e=>{e.preventDefault();box.hidden?tpOpen(curK):tpClose()});
+box.querySelector('.tphead button').addEventListener('click',tpClose);
+box.querySelector('.tpchips').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)tpShow(b.dataset.k)});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)tpGo(document.getElementById(b.dataset.id))});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)tpClose()});
+document.addEventListener('pointerdown',e=>{if(!box.hidden&&!e.target.closest('.tpbox,.tpli,.tps,#map,canvas'))box.hidden=true});
+// Ετικέτες θεμάτων σε κάθε κάρτα, που ανοίγουν το θέμα
+const tidy=()=>steps.forEach(s=>{const ks=TP[s.dataset.name];if(!ks||!ks.length)return;
+  const cards=[s.querySelector('.card')].filter(Boolean);
+  cards.forEach(c=>{if(c.querySelector('.tps'))return;const d=document.createElement('div');d.className='tps';d.innerHTML=ks.map(k=>`<button type="button" data-k="${k}">${TN[k]}</button>`).join('');c.appendChild(d)})});
+tidy();
+document.addEventListener('click',e=>{const b=e.target.closest('.tps [data-k]');if(b){e.preventDefault();tpOpen(b.dataset.k)}});
+}
+
 /* ===== Αναζήτηση: γράφεις ένα όνομα και πας κατευθείαν στην κάρτα της ===== */
 {
 const GRs=true;
@@ -425,7 +489,7 @@ const box=document.createElement('div');box.className='srch';box.hidden=true;box
 box.innerHTML=`<div class="srchbar"><input type="text" placeholder="${S.ph}" aria-label="${S.ph}" autocomplete="off"><button type="button" aria-label="${S.close}" title="${S.close}">×</button></div><div class="srchres" aria-live="polite"></div>`;
 document.body.appendChild(box);
 const st=document.createElement('style');st.textContent=`
-.srch{position:fixed;z-index:7;top:4.4rem;left:max(16px,env(safe-area-inset-left,0px));width:min(30rem,calc(100vw - 32px));max-height:calc(100vh - 6rem);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--ochre);box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.srch{position:fixed;z-index:7;top:4.4rem;left:max(16px,env(safe-area-inset-left,0px));width:min(30rem,calc(100vw - 32px));max-height:calc(100vh - 6rem);display:flex;flex-direction:column;background:#081832;border:1px solid var(--ochre);box-shadow:0 14px 40px rgba(0,0,0,.55)}
 .srchbar{display:flex;border-bottom:1px solid var(--rule)}
 .srch input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:400 18px var(--body,serif);padding:.75rem .9rem;outline:none}
 .srch input::placeholder{color:var(--muted)}
@@ -485,7 +549,7 @@ const st=document.createElement('style');st.textContent=`
 .mapui button{width:34px;height:34px;font:600 18px/1 var(--ui,system-ui);color:var(--ink);background:var(--card);border:1px solid var(--rule);cursor:pointer}
 .mapui button:hover{border-color:var(--ochre)}
 .maptip{position:fixed;z-index:5;pointer-events:none;font:500 13px var(--ui,system-ui);color:var(--ink);background:var(--card);border:1px solid var(--rule);padding:.3rem .55rem;white-space:nowrap}
-.dotmenu{position:fixed;z-index:6;max-width:20rem;max-height:50vh;overflow:auto;background:var(--card);border:1px solid var(--ochre);padding:.4rem;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.dotmenu{position:fixed;z-index:6;max-width:20rem;max-height:50vh;overflow:auto;background:#081832;border:1px solid var(--ochre);padding:.4rem;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .dotmenu p{margin:.2rem .4rem .4rem;font:600 13px var(--ui,system-ui);color:var(--muted)}
 .dotmenu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:400 15px/1.3 var(--body,serif);padding:.35rem .45rem;cursor:pointer}
 .dotmenu button:hover,.dotmenu button:focus-visible{background:rgba(217,164,65,.18);outline:none}
@@ -509,7 +573,7 @@ ui.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)retur
   else{const s=[...document.querySelectorAll('.step,[data-kind]')].find(x=>!x.hidden&&x.getBoundingClientRect().top<innerHeight*.6&&x.getBoundingClientRect().bottom>innerHeight*.4);if(s)activate(s);else{const V=VIEWS.world||VIEWS.med;cur={c:V.c.slice(),k:V.k};draw()}}});
 // Ποια κουκκίδα είναι κάτω από τον δείκτη
 function hit(x,y){setProj(cur);let best=null,bd=14*14;for(const [k,p] of Object.entries(PL)){const xy=proj([p[0],p[1]]);if(!xy)continue;const d=(xy[0]-x)**2+(xy[1]-y)**2;if(d<bd){bd=d;best=k}}return best}
-const women=k=>[...document.querySelectorAll('.step.person')].filter(s=>s.dataset.focus===k);
+const women=k=>[...document.querySelectorAll('.step.person')].filter(s=>s.dataset.focus===k&&(!window.__tf||window.__tf.has(s.id)));
 function goWoman(s){menu.hidden=true;const pg=(location.hash||'').slice(1);
   if(pg==='oles'&&typeof pickWoman==='function'){pickWoman(s.id,true);return}
   const scroll=()=>{s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});activate(s)};
